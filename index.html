@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -98,9 +98,23 @@
 
         #theme-toggle {
             flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
             background-color: var(--surface);
             color: var(--text);
             border: 1px solid var(--border);
+        }
+
+        #theme-toggle svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        [data-theme="light"] #theme-toggle .moon-icon,
+        [data-theme="dark"] #theme-toggle .sun-icon {
+            display: none;
         }
 
         #theme-toggle:hover {
@@ -142,7 +156,15 @@
                 <h1>Text Summarizer</h1>
                 <p>Using HuggingFace Transformer</p>
             </div>
-            <button id="theme-toggle" type="button" aria-pressed="false">Use dark mode</button>
+            <button id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+                <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+                </svg>
+                <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path>
+                </svg>
+            </button>
         </header>
         <p>Write or paste your content below for a quick summarization.</p>
 
@@ -161,7 +183,7 @@
     themeToggle.addEventListener("click", () => {
         const isDark = document.documentElement.dataset.theme !== "dark";
         document.documentElement.dataset.theme = isDark ? "dark" : "light";
-        themeToggle.textContent = isDark ? "Use light mode" : "Use dark mode";
+        themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
         themeToggle.setAttribute("aria-pressed", String(isDark));
     });
 
