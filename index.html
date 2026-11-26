@@ -5,31 +5,65 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Text Summarizer</title>
     <style>
+        :root {
+            color-scheme: light;
+            --page-background: #FFF7ED;
+            --surface: #fff;
+            --text: #333;
+            --muted-text: #555;
+            --field-background: #fff;
+            --summary-background: #FFEDD5;
+            --border: #ccc;
+        }
+
+        [data-theme="dark"] {
+            color-scheme: dark;
+            --page-background: #111827;
+            --surface: #1F2937;
+            --text: #F3F4F6;
+            --muted-text: #D1D5DB;
+            --field-background: #111827;
+            --summary-background: #374151;
+            --border: #6B7280;
+        }
+
         body {
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #FFF7ED;
-            color: #333;
+            background-color: var(--page-background);
+            color: var(--text);
+            transition: background-color 0.2s, color 0.2s;
         }
+
         .container {
             max-width: 600px;
             margin: 50px auto;
             padding: 20px;
-            background: #fff;
+            background: var(--surface);
             border-radius: 10px;
             box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         }
 
+        header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+        }
+
         h1 {
-            text-align: center;
             color: #FB923C;
         }
 
-        h3 {
-            text-align: center;
-            margin-top: 20px;
-            margin-bottom: 40px;
+        header p {
+            margin: 0;
+            color: var(--muted-text);
         }
 
         form {
@@ -44,44 +78,72 @@
             border: 1px solid #620cb8;
             border-radius: 5px;
             font-size: 16px;
+            background: var(--field-background);
+            color: var(--text);
         }
 
         button {
             background-color: #FB923C;
             color: white;
-            border: none;
+            border: 3px solid #030f1f;
             padding: 10px 15px;
             font-size: 16px;
             cursor: pointer;
             border-radius: 5px;
-            border: 3px solid #030f1f;
         }
 
         button:hover {
             background-color: #F97316;
         }
 
+        #theme-toggle {
+            flex-shrink: 0;
+            background-color: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+        }
+
+        #theme-toggle:hover {
+            background-color: var(--summary-background);
+        }
+
         #summary-output {
             margin-top: 20px;
-            background: #FFEDD5;
+            background: var(--summary-background);
             padding: 15px;
             border-radius: 5px;
-            border: 1px solid #ccc;
+            border: 1px solid var(--border);
         }
 
         #summary-heading {
-            margin-top: 0px;
-            margin-bottom: 0px;
+            margin: 0;
         }
-        #summary-text{
+
+        #summary-text {
             font-weight: bold;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                margin: 20px 12px;
+                padding: 16px;
+            }
+
+            header {
+                flex-direction: column;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>Text Summarizer</h1>
-        <h3>Using HuggingFace Transformer</h3>
+        <header>
+            <div>
+                <h1>Text Summarizer</h1>
+                <p>Using HuggingFace Transformer</p>
+            </div>
+            <button id="theme-toggle" type="button" aria-pressed="false">Use dark mode</button>
+        </header>
         <p>Write or paste your content below for a quick summarization.</p>
 
         <form id="summarization-form">
@@ -95,6 +157,14 @@
         </div>
     </div>
 <script>
+    const themeToggle = document.getElementById("theme-toggle");
+    themeToggle.addEventListener("click", () => {
+        const isDark = document.documentElement.dataset.theme !== "dark";
+        document.documentElement.dataset.theme = isDark ? "dark" : "light";
+        themeToggle.textContent = isDark ? "Use light mode" : "Use dark mode";
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+    });
+
     document.getElementById("summarization-form").addEventListener("submit", async (e) => {
             e.preventDefault();
         
